@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn Luyện RBA (Lần 2 - 2026) | 67 Câu Hỏi Đối Ứng</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --primary-dark: #1e40af;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #fff;
+      padding: 16px 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.22);
+    }
+    .header-top {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .header p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .btn-golden {
+      background: #fbbf24;
+      color: #78350f;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-golden:active { transform: scale(0.97); }
+
+    /* Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Mode Switcher */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
+    }
+
+    /* Progress bar */
+    .stats-bar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .progress-wrap {
+      flex: 1 1 200px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .stat-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+    .badge-amber { background: var(--warning-bg); color: var(--warning); }
+    .badge-red { background: var(--danger-bg); color: var(--danger); }
+
+    /* Category Filter Pills */
+    .cat-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    /* Search & Controls */
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1 1 220px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .btn-toggle {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-toggle.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #93c5fd;
+    }
+
+    /* Study Cards */
+    .qa-list { display: flex; flex-direction: column; gap: 12px; }
+    .qa-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .qa-card.mastered { border-left: 4px solid #16a34a; }
+    .qa-card.starred { border-right: 4px solid #f59e0b; }
+    .qa-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .qa-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .qa-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .icon-btn.on-star { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .icon-btn.on-done { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+    .qa-question {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+    .qa-answer {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+    .qa-answer.hidden-ans {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+    }
+    mark.hl {
+      background: #fef08a;
+      color: #713f12;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Flashcard Mode */
+    .flash-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 290px;
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+    }
+    .flashcard.flipped {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .flash-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .flash-body {
+      font-size: 1.06rem;
+      font-weight: 700;
+      text-align: center;
+      margin: auto 0;
+      white-space: pre-line;
+      padding: 14px 4px;
+    }
+    .flashcard.flipped .flash-body {
+      font-weight: 500;
+      font-size: 0.98rem;
+      text-align: left;
+    }
+    .flash-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+    .btn-nav {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-nav.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Quiz Mode */
+    .quiz-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      cursor: pointer;
+      white-space: pre-line;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+
+    /* Modal Golden Numbers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .num-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid #f59e0b;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .num-item strong { color: #b45309; display: block; font-size: 0.94rem; margin-bottom: 2px; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1>Ôn Luyện Đối Ứng RBA (Lần 2 - 2026)</h1>
+        <p>67 câu hỏi chuẩn • Dễ đọc • Hỗ trợ học nhanh trên điện thoại</p>
+      </div>
+      <button class="btn-golden" onclick="toggleModal(true)">⚡ Con số vàng RBA</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mode Tabs -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tab-study" onclick="setMode('study')">
+        <span>📖 Sổ Tay Đọc</span>
+      </button>
+      <button class="mode-tab" id="tab-flash" onclick="setMode('flash')">
+        <span>🗂️ Thẻ Ghi Nhớ</span>
+      </button>
+      <button class="mode-tab" id="tab-quiz" onclick="setMode('quiz')">
+        <span>✅ Trắc Nghiệm</span>
+      </button>
+    </div>
+
+    <!-- Progress & Stats -->
+    <div class="stats-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Tiến độ đã thuộc</span>
+          <span id="progress-text">0 / 67 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="stat-badges">
+        <span class="badge badge-amber" id="stat-star">⭐ Cần nhớ: 0</span>
+        <span class="badge badge-red" id="stat-wrong">❌ Câu sai: 0</span>
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="cat-scroll" id="cat-pills"></div>
+
+    <!-- STUDY MODE -->
+    <section id="view-study">
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Tìm nhanh từ khóa (ví dụ: lương, 5S, 114, 3TG, hóa chất...)" oninput="renderStudy()" />
+        </div>
+        <button class="btn-toggle" id="btn-only-star" onclick="toggleFilterStar()">⭐ Chỉ câu đánh dấu</button>
+        <button class="btn-toggle" id="btn-hide-ans" onclick="toggleHideAns()">👁️ Ẩn đáp án để nhẩm</button>
+      </div>
+      <div class="qa-list" id="qa-list"></div>
+    </section>
+
+    <!-- FLASHCARD MODE -->
+    <section id="view-flash" class="hidden">
+      <div class="flash-wrap">
+        <div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; font-weight:600; color:var(--text-muted);">
+          <span id="flash-counter">Thẻ 1 / 67</span>
+          <button class="btn-toggle" onclick="shuffleFlash()">🔀 Trộn thẻ</button>
+        </div>
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="qa-tag" id="flash-cat">I.1 • I. Lao động</span>
+            <span id="flash-side-badge" class="badge badge-amber">CÂU HỎI</span>
+          </div>
+          <div class="flash-body" id="flash-content"></div>
+          <div class="flash-hint">Chạm vào thẻ để lật xem đáp án / câu hỏi</div>
+        </div>
+        <div class="flash-nav">
+          <button class="btn-nav" onclick="prevCard()">⬅️ Trước</button>
+          <button class="btn-nav primary" id="btn-flash-master" onclick="toggleMasterCurrent()">✔️ Đánh dấu đã thuộc</button>
+          <button class="btn-nav" onclick="nextCard()">Tiếp ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ MODE -->
+    <section id="view-quiz" class="hidden">
+      <div class="controls-row" style="justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-toggle active" id="quiz-all-btn" onclick="startQuiz(false)">Làm theo danh mục</button>
+          <button class="btn-toggle" id="quiz-wrong-btn" onclick="startQuiz(true)">Ôn lại câu làm sai (<span id="wrong-count-btn">0</span>)</button>
+        </div>
+        <span style="font-size:0.84rem; font-weight:700; color:var(--primary);" id="quiz-score">Điểm: 0/0</span>
+      </div>
+      <div class="quiz-card" id="quiz-box"></div>
+    </section>
+  </main>
+
+  <!-- Golden Numbers Modal -->
+  <div class="modal-backdrop" id="golden-modal" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal">
+      <div class="modal-header">
+        <span>⚡ Bảng Tóm Tắt "Con Số Vàng" RBA</span>
+        <button onclick="toggleModal(false)" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="num-grid">
+          <div class="num-item"><strong>0 đồng phí tuyển dụng</strong>Không thu phí, không giữ giấy tờ gốc (chỉ photo CCCD).</div>
+          <div class="num-item"><strong>40h / 60h / 300h</strong>Dưới 18 tuổi tối đa 40h/tuần (không làm thêm/đêm). Làm việc + tăng ca ≤ 60h/tuần; tăng ca ≤ 40h/tháng và ≤ 300h/năm.</div>
+          <div class="num-item"><strong>Ngày 10 & Ngày 25</strong>Trả lương ngày 10 hàng tháng (trùng ngày nghỉ trả trước). Nghỉ việc từ ngày 1–15 thanh toán ngày 25.</div>
+          <div class="num-item"><strong>1.5 giờ / tháng (100% lương)</strong>Chế độ phụ cấp ngày đèn đỏ cho lao động nữ.</div>
+          <div class="num-item"><strong>100% (P3) & 70% (P4)</strong>Nghỉ giữa chừng không do lỗi NLĐ hưởng 100% (P3); báo nghỉ cả ngày từ trước hưởng 70% (P4).</div>
+          <div class="num-item"><strong>Mốc 2 tháng trả đồ khi nghỉ</strong>Dưới 2 tháng trả: đồng phục + thẻ từ + ổ khóa. Trên 2 tháng chỉ trả: thẻ từ + ổ khóa. Không trừ lương.</div>
+          <div class="num-item"><strong>Nam < 20kg • Nữ < 15kg</strong>Quy định mang vác vật nặng: từ 20kg (nam) và 15kg (nữ) trở lên phải 2 người thao tác.</div>
+          <div class="num-item"><strong>6 Nhóm ATVSLĐ & Thẻ Nhóm 3</strong>Nhóm 3 làm việc nghiêm ngặt (xe nâng, máy cắt, khoan...) phải có thẻ an toàn nhóm 3.</div>
+          <div class="num-item"><strong>4 Phòng vắt sữa</strong>2 phòng tại Nhà máy 1 + 2 phòng tại Nhà máy 2, được đi thoải mái khi có nhu cầu.</div>
+          <div class="num-item"><strong>Cháy nổ: Gọi 114</strong>Hô hoán → Cắt điện → Chữa cháy tại chỗ (nếu biết dùng bình) → Gọi 114. Tập kết ngoài trời tại bãi cỏ (sân bóng).</div>
+          <div class="num-item"><strong>8 Khía cạnh & 3 Loại rác</strong>CEV có 8 khía cạnh môi trường nổi bật. 3 loại chất thải: công nghiệp thông thường, sinh hoạt, nguy hại.</div>
+          <div class="num-item"><strong>Hotline: 083.696.5398</strong>Hòm thư góp ý/khiếu nại đặt tại cả 3 nhà máy; người tố cáo được bảo mật tuyệt đối.</div>
+          <div class="num-item"><strong>3TG+C (5 Khoáng sản)</strong>Titan, Thiếc, Vonfram, Vàng và Coban — kiểm soát nguồn gốc rõ ràng, mua hàng xanh Canon.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QA_DATA = [{"id": 1, "stt": "I.1", "category": "I. Lao động", "question": "Bạn có biết RBA là gì không?", "answer": "RBA là quy tắc ứng xử của Liên minh (Nhóm) các doanh nghiệp có trách nhiệm. Trên bảng tin của Công ty có treo dán nội dung đó."}, {"id": 2, "stt": "I.2", "category": "I. Lao động", "question": "Khi tuyển dụng vào Công ty bạn có mất phí tuyển dụng hay không?", "answer": "Công ty không thu bất cứ khoản phí tuyển dụng nào của người lao động.  Trên banner treo ở Cổng công ty cũng ghi rõ. Người lao động khi vào công ty chỉ cần mang theo CCCD bản gốc công ty photo và trả lại bản gốc"}, {"id": 3, "stt": "I.3", "category": "I. Lao động", "question": "Bạn có bị giữ hồ sơ, giấy tờ gốc để ép buộc làm việc tại Công ty hay không?", "answer": "Công ty không thu các giấy tờ gốc, công ty hỗ trợ photo cccd từ khi vào phỏng vấn và nhân việc"}, {"id": 4, "stt": "I.4", "category": "I. Lao động", "question": "Các đồng nghiệp của bạn có bị đe dọa giữ lương, trừ lương để buộc phải làm việc khi muốn nghỉ việc không?", "answer": "Khi muốn nghỉ thì phải báo trước theo quy định"}, {"id": 5, "stt": "I.5", "category": "I. Lao động", "question": "Bạn có tự nguyện làm việc theo khung giờ trên (Ca/Kíp/hành chính)?. Tự nguyện làm việc tại vị trí hiện tại?", "answer": "Tôi tự nguyện làm việc theo khung giờ trên (Ca/Kíp/hành chính) và tự nguyện làm việc tại vị trí hiện tại."}, {"id": 6, "stt": "I.6", "category": "I. Lao động", "question": "Bạn có được tự do đi vệ sinh, đi tới phòng y tế... hay không?", "answer": "Tôi được tự do đi lại để: Đi vệ sinh, tới phòng y tế."}, {"id": 7, "stt": "I.7", "category": "I. Lao động", "question": "Nội dung công ty truyền đạt cho bạn về công việc, mức lương…khi tuyển dụng bạn có đúng với thực tế hay không?", "answer": "Nội dung công ty truyền đạt cho tôi trước khi vào Công ty là hoàn toàn đúng thực tế."}, {"id": 8, "stt": "I.8", "category": "I. Lao động", "question": "Bạn có được công ty đóng bảo hiểm không?", "answer": "Công ty có đóng bảo hiểm cho công nhân viên và đóng ngay từ tháng đầu tiên."}, {"id": 9, "stt": "I.9", "category": "I. Lao động", "question": "Ở Công ty bạn có lao động <18 tuổi hay không? Người đó có phải làm thêm, làm đêm không?", "answer": "Hiện tại có lao động < 18 tuổi (sinh viên thực tập). Công ty đã quy định lao động dưới 18 tuổi 1 tuần làm 40 giờ, không phải làm thêm, làm đêm."}, {"id": 10, "stt": "I.10", "category": "I. Lao động", "question": "Toàn bộ người lao động đều được khám sức khỏe (Cả sinh viên)?", "answer": "Công ty có khám sức khỏe cho toàn bộ người lao động kể cả sinh viên ít nhất 1 lần/1 năm."}, {"id": 11, "stt": "I.11", "category": "I. Lao động", "question": "Bạn có được phổ biến về thời gian làm việc mỗi tuần, bao gồm cả thời gian làm thêm là không được vượt quá 60 giờ không? Thời gian làm thêm trong tháng không quá 40 giờ không? Và tổng thời gian làm thêm trong năm không quá 300 giờ không?", "answer": "Đã được tổ trưởng và nhân sự đào tạo, ngoài ra còn có đăng ký hàng ngày về việc làm thêm."}, {"id": 12, "stt": "I.12", "category": "I. Lao động", "question": "1 tuần bạn được nghỉ mấy ngày? Có tuần nào bạn làm liên tục không được nghỉ ngày nào không?", "answer": "Một tuần tôi được nghỉ ít nhất 1 ngày chủ nhật (vì trung bình một tháng tôi được nghỉ 2 thứ 7 và 4 chủ nhật). Không có tuần nào làm việc 7 ngày liên tục."}, {"id": 13, "stt": "I.13", "category": "I. Lao động", "question": "Bạn có được trả lương đúng thời hạn không (ngày 10 hàng tháng)?", "answer": "Tôi có được trả lương đúng thời hạn, nếu ngày 10 hàng tháng rơi vào ngày nghỉ, tôi sẽ được nhận lương trước đó. Người nghỉ việc từ 1 ~ 15 sẽ được thanh toán ngày 25 của tháng đó"}, {"id": 14, "stt": "I.14", "category": "I. Lao động", "question": "Ở Công ty có điều gì làm bạn cảm thấy bức xúc hay không\n+ Bị bạo lực tinh thần bằng lời nói, xúc phạm, đe dọa..", "answer": "Tôi không cảm thấy bức xúc. Vì ở công ty không có các tình trạng trên."}, {"id": 15, "stt": "I.15", "category": "I. Lao động", "question": "Ở Công ty bạn có thấy tình trạng bị phân biệt đối xử vì các lý do: Quê quán, hoàn cảnh gia đình, dân tộc, tôn giáo...", "answer": "Ở công ty đã được đào tạo về vấn đề này, và cũng chưa thấy xảy ra tình trạng bị phân biệt đối xử xảy ra."}, {"id": 16, "stt": "I.16", "category": "I. Lao động", "question": "Bạn có được tự do gia nhập, rời khỏi Công đoàn không?", "answer": "Có và đã được đào tạo trước khi vào làm việc"}, {"id": 17, "stt": "I.17", "category": "I. Lao động", "question": "Bạn có được tự do tín ngưỡng tôn giáo không? Bạn có được đăng ký thực hành tôn giáo khi có nhu cầu không?", "answer": "Có và đã được đào tạo trước khi vào làm việc"}, {"id": 18, "stt": "I.18", "category": "I. Lao động", "question": "Bạn có thấy trường hợp nào được ưu ái trong tuyển dụng vì ngoại hình, mối quan hệ…", "answer": "Ở Công ty việc đánh giá dựa trên năng lực và rất công bằng nên tôi không thấy có trường hợp nào được ưu ái vì ngoại hình hay mối quan hệ."}, {"id": 19, "stt": "I.19", "category": "I. Lao động", "question": "Bạn có có từng bị quấy rối, làm phiền tại Công ty cũng như thấy tình trạng đó chưa", "answer": "Tôi chưa từng bị quấy rối, làm phiền tại công ty. Ở công ty mọi người cũng đã được đào tạo về vấn đề này. Mọi người nếu vi phạm sẽ bị điều tra, xử lý."}, {"id": 20, "stt": "I.20", "category": "I. Lao động", "question": "Công ty có lao động khuyết tật không?", "answer": "Hiện tại có lao động khuyết tật, Công ty đã có quy trình quản lý Người khuyết tật"}, {"id": 21, "stt": "I.21", "category": "I. Lao động", "question": "Công ty có lao động làm part time (làm thêm bán thời gian, thời vụ) không?", "answer": "Không có"}, {"id": 22, "stt": "I.22", "category": "I. Lao động", "question": "Công ty có kí túc xá không?", "answer": "Công ty không có KTX mà có hỗ trợ tiền nhà (Sinh viên tự chi trả chi phí phát sinh tại nhà trọ cho chủ nhà)."}, {"id": 23, "stt": "I.23", "category": "I. Lao động", "question": "Bạn có biết khi nghỉ việc, bạn phải trả lại đồng phục, thẻ từ, ổ khóa cho công ty không? Nếu không trả đủ thì có bị trừ tiền đồng phục vào lương không?", "answer": "Khi nghỉ việc: NLĐ nếu làm việc dưới 2 tháng sẽ hoàn trả lại đồng phục, thẻ từ, ổ khóa cho công ty và làm việc trên 2 tháng chỉ cần trả lại ổ khóa, thẻ từ.\nTrường hợp không trả Người lao động KHÔNG bị khấu trừ vào lương"}, {"id": 24, "stt": "I.24", "category": "I. Lao động", "question": "Công ty có chi trả chế độ Ngày đèn đỏ cho lao động nữ không? Nếu có thì bạn có biết được trợ cấp bao nhiêu không?", "answer": "Công ty có chi trả chế độ ngày đèn đỏ. Tiền là 1.5h/tháng x 100% lương"}, {"id": 25, "stt": "I.25", "category": "I. Lao động", "question": "Khi được nghỉ làm mà không do lỗi của Người lao động, bạn có biết được tính lương như thế nào không?", "answer": "Trường hợp về giữa chừng (như được về sớm hơn 1-2h hoặc đi muộn hơn giờ bắt đầu của ca làm việc) thì Công ty chi trả 100% lương (P3). \nTrường hợp NLĐ được thông báo nghỉ cả ngày từ trước đó thì được Công ty chi trả 70% lương (P4)"}, {"id": 26, "stt": "II.1", "category": "II. An toàn vệ sinh", "question": "Bạn có biết 5S là gì không, bạn có được đào tạo không?", "answer": "Có, 5S là sàng lọc, sắp xếp, sạch sẽ, săn sóc và sẵn sàng. Được đào tạo từ ngày đầu tiên vào công ty"}, {"id": 27, "stt": "II.2", "category": "II. An toàn vệ sinh", "question": "Bạn có được đào tạo về các nội quy an toàn máy móc hay không? Bạn có được đào tạo về những rủi ro liên quan đến thao tác, máy móc, thiết bị trong công việc không?", "answer": "Đã được đào tạo trước khi vào làm việc"}, {"id": 28, "stt": "II.3", "category": "II. An toàn vệ sinh", "question": "Bạn thuộc nhóm nào trong đào tạo an toàn vệ sinh lao động", "answer": "1. G5 up: Nhóm 1\n2. Người làm công tác an toàn: Nhóm 2 (GA-FAC)\n3. Người làm công việc yêu cầu nghiêm ngặt: Nhóm 3 (Xe nâng, cầu trục, băng tải, súng nén khí,…) =>Nhóm này được cấp thẻ ATVSLĐ nhóm 3\n4. NLĐ bình thường: Nhóm 4\n5. Nhân viên y tế: Nhóm 5 \n6. Đội an toàn vệ sinh viên: Nhóm 6 (Có thẻ tay đeo - an toàn vệ sinh viên)"}, {"id": 29, "stt": "II.4", "category": "II. An toàn vệ sinh", "question": "Bạn có biết thẻ an toàn lao động nhóm 3 là dành cho những người làm công việc gì không?", "answer": "Dành cho những người làm công việc yêu cầu nghiêm ngặt về an toàn như : Lái xe nâng, sử dụng máy cắt, máy khoan cầm tay…\n=>Chỉ những người đã được đào tạo an toàn nhóm 3 và được cấp thẻ an toàn mới được phép làm những công việc này."}, {"id": 30, "stt": "II.5", "category": "II. An toàn vệ sinh", "question": "Bạn có được trang bị các thiết bị bảo hộ lao động khi làm việc tại Công ty không? Có được đào tạo cách sử dụng bảo hộ không? Có phải trả tiền hay mua bảo hộ hay không?", "answer": "Đã được đào tạo trước khi vào làm việc và hoàn toàn miễn phí.\nCác vị trí làm việc với hóa chất đều được cấp phát khẩu trang, găng tay đầy đủ"}, {"id": 31, "stt": "II.6", "category": "II. An toàn vệ sinh", "question": "Khi xảy ra tình huống khẩn cấp, bạn cần ưu tiên gì nhất?", "answer": "Ưu tiên cứu người (bảo vệ tính mạng) đầu tiên. \nLưu ý: Cần hô to để có sự chú ý, nếu cơ thể bị tổn thương (hóa chất bắn vào người, tai nạn lao động,..) => Tìm ngay người có đeo băng hiển thị đội Sơ cấp cứu để nhờ sự trợ giúp"}, {"id": 32, "stt": "II.7", "category": "II. An toàn vệ sinh", "question": "Giả sử có xảy ra hỏa hoạn, hay sự cố cháy nổ…bạn đã biết lối thoát hiểm ở đâu không?", "answer": "Có. Chạy theo hướng của đèn thoát hiểm, cửa thoát hiểm gần nhất và thoát ra ngoài\nHiện tại Công ty có dán 1 số mũi tên dưới sàn nhà để hướng dẫn thoát hiểm"}, {"id": 33, "stt": "II.8", "category": "II. An toàn vệ sinh", "question": "Bạn có được huấn luyện, hay tham gia các cuộc diễn tập khi có tình huống khẩn cấp (như cháy nổ, ngộ độc thực phẩm, …)hay không? diễn tập ở công ty diễn ra ban đêm hay ban ngày?\nCó địa điểm tập kết khi có sự cố không? Tại đâu và được hiển thị không?", "answer": "1. Tôi có được tham gia vào các cuộc diễn tập PCCC & CNCH, diễn tập diễn ra vào cả đêm và ngày\n2. Điểm tập kết bên ngoài (cháy nổ) tại bãi cỏ (khu vực sân bóng) và có biển hiển thị (Mục đích tập kết để điểm danh quân số, tìm người thất lạc)\n3. Điểm tập kết bên trong (bão lụt) tại khu vực nghỉ trong nhà máy (Đều được hiển thị biển báo)"}, {"id": 34, "stt": "II.9", "category": "II. An toàn vệ sinh", "question": "Khi xảy ra cháy thì việc đầu tiên bạn cần là làm gì, các bước thực hiện khi xảy ra cháy", "answer": "Khi xảy ra cháy việc đầu tiên cần là hô hoán, báo động => Cắt điện => Sử dụng phương tiện chữa cháy tại chỗ (bình cứu hỏa, cát,…) => Gọi điện thoại 114\nLưu ý: Đối với trường hợp NLĐ không biết sử dụng bình cứu hỏa thì bỏ qua=> Cần hô hoán, ấn chuông báo cháy => Cắt điện khu vực bị cháy => Chạy + báo cáo cho ban giám đốc + Gọi 114"}, {"id": 35, "stt": "II.10", "category": "II. An toàn vệ sinh", "question": "Khi có tai nạn lao động xảy ra, bạn cần làm gì", "answer": "Khi có tai nạn lao động xảy ra cần báo cấp trên, giữ nguyên hiện trường và báo ngay cho người thuộc đội sơ cấp cứu (có đeo băng nhận diện) gần nhất hoặc nhân viên y tế để được sơ cứu."}, {"id": 36, "stt": "II.11", "category": "II. An toàn vệ sinh", "question": "Bạn có biết cách nhận diện các đội ứng phó khẩn cấp không?", "answer": "Có. Là những người có đeo thẻ tay nhận diện"}, {"id": 37, "stt": "II.12", "category": "II. An toàn vệ sinh", "question": "Bạn có biết các thiết bị ứng phó cho tình huống khẩn cấp nằm ở đâu không? Túi sơ cấp cứu? Cáng cứu thương? Trạm rửa mắt khẩn cấp?", "answer": "Có. Chỉ ra vị trí gần nhất của các thiết bị này. Công ty có dán sơ đồ vị trí các thiết bị này cạnh sơ đồ thoát hiểm"}, {"id": 38, "stt": "II.13", "category": "II. An toàn vệ sinh", "question": "Bạn có biết quy định về mang vác vật nặng không?", "answer": "Có. Đối với nam <20kg => Từ 20kg trở lên phải 2 người thao tác\nĐối với nữ < 15kg => Từ 15kg trở lên phải 2 người thao tác\n=> Ưu tiên sử dụng thiết bị, máy móc hơn sức người"}, {"id": 39, "stt": "II.14", "category": "II. An toàn vệ sinh", "question": "Công ty có bao nhiêu phòng vắt sữa? Bạn có được đi vắt sữa hay không?", "answer": "Công ty có 4 phòng vắt sữa (2 phòng tại nhà máy 1 và 2 phòng tại nhà máy 2 ). Khi có nhu cầu được đi thoải mái"}, {"id": 40, "stt": "III.1", "category": "III. Môi trường", "question": "Bạn có biết ISO 14001 là gì không?", "answer": "Có, là hệ thống quản lý môi trường"}, {"id": 41, "stt": "III.2", "category": "III. Môi trường", "question": "Các bạn có được đào tạo môi trường khi vào công ty không?", "answer": "Có. Đã được đào tạo khi mới vào công ty"}, {"id": 42, "stt": "III.3", "category": "III. Môi trường", "question": "Bạn có biết khía cạnh môi trường là gì không? Khía cạnh môi trường nổi bật thì phải làm gì?", "answer": "Có, là các hoạt động, quá trình  gây tác động đến môi trường. Đối với các KCMT nổi bật thì cần kiểm soát chặt chẽ để tránh gây ảnh hưởng xấu đến môi trường"}, {"id": 43, "stt": "III.4", "category": "III. Môi trường", "question": "Bạn có biết khía cạnh môi trường nổi bật của công ty không?", "answer": "Có. CEV có 8 khía cạnh môi trường nổi bật => Chỉ ra bảng tin bộ phận đang treo dán"}, {"id": 44, "stt": "III.5", "category": "III. Môi trường", "question": "Ở Công ty có thực hiện phân loại rác hay không? Có mấy loại chất thải?", "answer": "Có thực hiện. Hiện có 3 loại là chất thải công nghiệp thông thường, chất thải sinh hoạt và chất thải nguy hại"}, {"id": 45, "stt": "III.6", "category": "III. Môi trường", "question": "Ở Công ty bạn có triển khai về tiết kiệm điện, nước, giấy, nguyên vật liệu…hay không?", "answer": "Có, được treo dán tại các bảng tin, được đào tạo về tiết kiệm"}, {"id": 46, "stt": "III.7", "category": "III. Môi trường", "question": "Công ty có kiểm soát các khí nhà kính và khí gây thủng tầng Ozone (ODS) không?", "answer": "Có, có dán nhãn hiển thị cảnh báo các loại máy móc chứa khí gây thủng tầng ozone (ODS)."}, {"id": 47, "stt": "III.8", "category": "III. Môi trường", "question": "Bạn có phiếu an toàn hóa chất (MSDS) là gì không?", "answer": "Có, là phiếu an toàn sử dụng hóa chất, có mọi thông tin về an toàn hóa chất trong đó."}, {"id": 48, "stt": "III.9", "category": "III. Môi trường", "question": "Phiếu an toàn hóa chất (MSDS) được treo dán/đặt ở đâu?", "answer": "Được đặt tại các khu vực lưu trữ hóa chất và đầu các dây chuyền sản xuất (chuyền nào có sử dụng hóa chất)"}, {"id": 49, "stt": "III.10", "category": "III. Môi trường", "question": "Bạn có biết hình đồ cảnh báo về hóa chất không? Hình ngọn lửa, hình dấu chấm than,…", "answer": "Có, được đào tạo, nhớ tên các hình đồ cảnh báo (hóa chất nguy hiểm, hóa chất dễ cháy, hóa chất ăn mòn, hóa chất độc với con người,…)"}, {"id": 50, "stt": "III.11", "category": "III. Môi trường", "question": "Bạn có biết rủi ro khi sử dụng với hóa chất là gì không?", "answer": "Có. Hóa chất có thể bị bắn vào cơ thể (mắt, tay,…) gây ảnh hưởng đến con người, tràn đổ hóa chất gây ảnh hưởng đến môi trường"}, {"id": 51, "stt": "III.12", "category": "III. Môi trường", "question": "Khi có sự cố về hóa chất thì phải làm gì? Liên hệ với ai?\nTrường bị hóa chất bắn vào mắt, cơ thể thì làm như thế nào?", "answer": "Hô hoán, báo động => Ưu tiên cứu người => Liên hệ đội tràn đổ hóa chất để xử lý (có đeo thẻ nhận diện). \n1. Khi hóa chất bắn vào mắt, cần hô hoán nhờ sự trợ giúp người xung quanh lấy bình rửa mắt khẩn cấp + di chuyển đến trạm rửa khẩn cấp (phải nhớ lối chạy ra trạm rửa khẩn cấp)\n2. Khi hóa chất bắn vào cơ thể => Hô hoán, báo động để nhờ sự trợ giúp (đội sơ cấp cứu, nhân viên y tế) => Di chuyển nhanh chóng đến trạm rửa khẩn cấp để làm sạch cơ thể"}, {"id": 52, "stt": "III.13", "category": "III. Môi trường", "question": "Các chỉ tiêu về vi khí hậu, ánh sáng, nhiệt độ, …tại vị trí làm việc của bạn có bị vượt ngưỡng quy định không?", "answer": "Không. Hằng năm công ty có đo kiểm môi trường lao động và công khai kết quả (treo dán bảng tin)"}, {"id": 53, "stt": "III.14", "category": "III. Môi trường", "question": "Công ty có công khai các thông tin, kết quả quan trắc môi trường (giấy phép môi trường, quan trắc nước sạch, nước thải, nước uống,…) không?", "answer": "Có. Được treo dán tại các bảng tin công ty"}, {"id": 54, "stt": "III.15", "category": "III. Môi trường", "question": "Công ty bạn các chương trình cộng đồng gì về môi trường và cống hiến xã hội CSR?", "answer": "Có các chương trình về môi trường và cống hiến xã hội CSR: đào tạo môi trường trong trường học, tặng học bổng cho học sinh nghèo vượt khó, bảo vệ đa dạng sinh học, làm sạch bờ sông, nhặt rác,…"}, {"id": 55, "stt": "IV.1", "category": "IV. Đạo đức", "question": "Bạn có được phổ biến về vấn đề không tham nhũng hối lộ hay không?", "answer": "Công ty đã đào tạo về chính sách chống tham nhũng, hối lộ; Trong cuốn sách quy tắc hành vi của tập đoàn Canon và Sổ tay nhân viên cũng ghi chép rất rõ"}, {"id": 56, "stt": "IV.2", "category": "IV. Đạo đức", "question": "Ở công ty bạn có xảy ra tình trạng đưa tiền, vật phẩm cho cấp trên để được thăng tiến trong công việc hoặc có vị trí làm việc tốt hơn không?", "answer": "Tại Công ty không có tình trạng đưa tiền, vật phẩm để có lợi thế trong Công việc\nMọi đánh giá đều dựa trên năng lực của người lao động"}, {"id": 57, "stt": "IV.3", "category": "IV. Đạo đức", "question": "Bạn có được đào tạo về quy định bảo mật thông tin hay không", "answer": "Tôi đã được đào tạo về bảo mật thông tin trong Công ty: Không để rò rỉ thông tin ra bên ngoài; Không được công khai, lan truyền thông tin sai sự thật, thông tin bí mật của Công ty"}, {"id": 58, "stt": "IV.4", "category": "IV. Đạo đức", "question": "Bạn có thấy các thông báo, thông tin quảng cáo của Công ty là đúng sự thật?", "answer": "Mọi thông báo của Công ty, hay bài đăng trên trang web mạng xã hội đều phản ánh đúng sự thật"}, {"id": 59, "stt": "IV.5", "category": "IV. Đạo đức", "question": "Bạn có được hướng dẫn cách khiếu nại tố cáo hay không? Người khiếu nại, tố cáo có được bảo vệ không?", "answer": "Công ty đã có hướng dẫn về khiếu nại, tố cáo ngoài ra còn treo dán tại bảng tin. Công ty cam kết bảo mật, bảo vệ các thông tin cá nhân của người tố cáo (nội bộ và bên ngoài Công ty) để tránh việc bị trả thù."}, {"id": 60, "stt": "IV.6", "category": "IV. Đạo đức", "question": "Công ty có hòm thư góp ý về khiếu nại không? Nếu có được đặt ở đâu? Có biết số hotline của công ty không?", "answer": "Có và được đặt ở 3 nhà máy, Số hotline : 083.696.5398"}, {"id": 61, "stt": "IV.7", "category": "IV. Đạo đức", "question": "Ở công ty có tình trạng công nhân viên, các khách hàng, nhà cung cấp của công ty có hành vi tiết lộ thông tin kinh doanh trái phép hoặc vi phạm bản quyền sở hữu trí tuệ về phần mềm, sáng chế, IP...hay không?", "answer": "Tại Công ty không có tình trạng như vậy. Công ty cam kết bảo vệ quyền sở hữu trí tuệ, IP và thông tin của khách hàng, nhà cung cấp và người lao động. Trường hợp vi phạm sẽ bị xử lý theo nội quy công ty"}, {"id": 62, "stt": "IV.8", "category": "IV. Đạo đức", "question": "Ở công ty bạn có xảy ra tình trạng bị xâm phạm quyền riêng tư hay không", "answer": "Ở Công ty mọi thông tin cá nhân đều đảm bảo giữ bí mật tuyệt đối và được bảo vệ"}, {"id": 63, "stt": "IV.9", "category": "IV. Đạo đức", "question": "Ở công ty bạn có ký cam kết chống xung đột lợi ích và quy định chống tham nhũng hối lộ hay không?", "answer": "Có. Công ty cho ký cam kết chống xung đột lợi ích và quy định chống tham nhũng hối lộ với toàn bộ nhân viên thuộc các bộ phận có liên quan đến hoạt động mua hàng, lựa chọn nhà cung cấp, tài chính, nhân sự như: bộ phận bao quát sản xuất (PA), bộ phận hành chính (GA),...Các bộ phận khác: từ cấp Phó phòng trở lên."}, {"id": 64, "stt": "V.1", "category": "V. Chuỗi cung ứng", "question": "Bạn có biết 3TG+C là gì không?", "answer": "Có. Là các khoáng sản quý hiếm: Titan, Thiếc, Vonfram, Vàng và Coban"}, {"id": 65, "stt": "V.2", "category": "V. Chuỗi cung ứng", "question": "Công ty có kiểm soát nguồn khoáng sản có trách nhiệm 3TG+C không?", "answer": "Có. Công ty cam kết không mua, không sử dụng khoáng sản 3TG+C từ các nước không có nguồn gốc rõ ràng"}, {"id": 66, "stt": "V.3", "category": "V. Chuỗi cung ứng", "question": "Công ty có quản lý các vật liệu hạn chế hay không?", "answer": "Có. Công ty thực hiện mua hàng theo tiêu chuẩn mua hàng xanh của Tập đoàn Canon"}, {"id": 67, "stt": "VI.1", "category": "VI. Hệ thống chung", "question": "Chính sách, mục tiêu của các hệ thống trên là gì? Treo dán ở đâu", "answer": "Nhớ 1 vài ý chính, chỉ ra vị trí treo dán gần nhất"}];
+
+    const STATE_KEY = "rba_2026_study_state_v1";
+    let memoryState = { mastered: [], starred: [], wrong: [] };
+    function loadState() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STATE_KEY) : null;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            mastered: Array.isArray(parsed.mastered) ? parsed.mastered : [],
+            starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+            wrong: Array.isArray(parsed.wrong) ? parsed.wrong : []
+          };
+        }
+      } catch (e) {}
+      return memoryState;
+    }
+    let state = loadState();
+
+    let currentMode = "study";
+    let currentCat = "ALL";
+    let onlyStar = false;
+    let hideAns = false;
+
+    let flashList = [...QA_DATA];
+    let flashIdx = 0;
+    let flashFlipped = false;
+
+    let quizList = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = 0;
+    let quizOnlyWrong = false;
+
+    function saveState() {
+      memoryState = {
+        mastered: [...state.mastered],
+        starred: [...state.starred],
+        wrong: [...state.wrong]
+      };
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STATE_KEY, JSON.stringify(memoryState));
+        }
+      } catch (e) {}
+      updateStats();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateStats() {
+      const total = QA_DATA.length;
+      const done = state.mastered.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progress-text").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("stat-star").textContent = `⭐ Cần nhớ: ${state.starred.length}`;
+      document.getElementById("stat-wrong").textContent = `❌ Câu sai: ${state.wrong.length}`;
+      const wBtn = document.getElementById("wrong-count-btn");
+      if (wBtn) wBtn.textContent = state.wrong.length;
+    }
+
+    function highlightKeywords(text) {
+      const safeText = escapeHtml(text);
+      const pattern = /(60 giờ|40 giờ|300 giờ|18 tuổi|ngày 10|ngày 25|1\.5h\/tháng|100% lương|70% lương|\(P3\)|\(P4\)|dưới 2 tháng|trên 2 tháng|KHÔNG bị khấu trừ|Nhóm [1-6]|thẻ an toàn nhóm 3|114|bãi cỏ|sân bóng|&lt;20kg|20kg|&lt; 15kg|15kg|4 phòng vắt sữa|ISO 14001|8 khía cạnh môi trường nổi bật|3 loại|MSDS|083\.696\.5398|3 nhà máy|3TG\+C|Titan, Thiếc, Vonfram, Vàng và Coban|miễn phí|không thu bất cứ khoản phí)/gi;
+      return safeText.replace(pattern, '<mark class="hl">$1</mark>');
+    }
+
+    function initCategories() {
+      const cats = ["ALL", ...new Set(QA_DATA.map(x => x.category))];
+      const wrap = document.getElementById("cat-pills");
+      wrap.innerHTML = cats.map(c => {
+        const label = c === "ALL" ? `Tất cả (${QA_DATA.length})` : c;
+        return `<button class="cat-pill ${c === currentCat ? 'active' : ''}" onclick="selectCat('${c}')">${label}</button>`;
+      }).join("");
+    }
+
+    function selectCat(cat) {
+      currentCat = cat;
+      initCategories();
+      if (currentMode === "study") renderStudy();
+      if (currentMode === "flash") { resetFlashList(); renderFlash(); }
+      if (currentMode === "quiz") startQuiz(quizOnlyWrong);
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      ["study", "flash", "quiz"].forEach(m => {
+        document.getElementById(`tab-${m}`).classList.toggle("active", m === mode);
+        document.getElementById(`view-${m}`).classList.toggle("hidden", m !== mode);
+      });
+      if (mode === "study") renderStudy();
+      if (mode === "flash") { resetFlashList(); renderFlash(); }
+      if (mode === "quiz") startQuiz(false);
+    }
+
+    function toggleFilterStar() {
+      onlyStar = !onlyStar;
+      document.getElementById("btn-only-star").classList.toggle("active", onlyStar);
+      renderStudy();
+    }
+
+    function toggleHideAns() {
+      hideAns = !hideAns;
+      document.getElementById("btn-hide-ans").classList.toggle("active", hideAns);
+      renderStudy();
+    }
+
+    function toggleStar(id) {
+      const i = state.starred.indexOf(id);
+      if (i >= 0) state.starred.splice(i, 1);
+      else state.starred.push(id);
+      saveState();
+      renderStudy();
+    }
+
+    function toggleMaster(id) {
+      const i = state.mastered.indexOf(id);
+      if (i >= 0) state.mastered.splice(i, 1);
+      else state.mastered.push(id);
+      saveState();
+      if (currentMode === "study") renderStudy();
+      if (currentMode === "flash") renderFlash();
+    }
+
+    function renderStudy() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const filtered = QA_DATA.filter(item => {
+        if (currentCat !== "ALL" && item.category !== currentCat) return false;
+        if (onlyStar && !state.starred.includes(item.id)) return false;
+        if (q && !(item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q) || item.stt.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById("qa-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="qa-card" style="text-align:center;color:var(--text-muted);">Không tìm thấy câu hỏi phù hợp.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isStar = state.starred.includes(item.id);
+        const isDone = state.mastered.includes(item.id);
+        return `
+          <article class="qa-card ${isDone ? 'mastered' : ''} ${isStar ? 'starred' : ''}">
+            <div class="qa-meta">
+              <span class="qa-tag">${item.stt} • ${item.category}</span>
+              <div class="qa-actions">
+                <button class="icon-btn ${isStar ? 'on-star' : ''}" onclick="toggleStar(${item.id})">${isStar ? '⭐ Đã lưu' : '☆ Lưu ý'}</button>
+                <button class="icon-btn ${isDone ? 'on-done' : ''}" onclick="toggleMaster(${item.id})">${isDone ? '✔️ Đã thuộc' : '○ Thuộc'}</button>
+              </div>
+            </div>
+            <div class="qa-question">${item.question}</div>
+            <div class="qa-answer ${hideAns ? 'hidden-ans' : ''}" onclick="this.classList.remove('hidden-ans')">${highlightKeywords(item.answer)}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* Flashcard Logic */
+    function resetFlashList() {
+      flashList = QA_DATA.filter(x => currentCat === "ALL" || x.category === currentCat);
+      flashIdx = 0;
+      flashFlipped = false;
+    }
+
+    function shuffleFlash() {
+      for (let i = flashList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashList[i], flashList[j]] = [flashList[j], flashList[i]];
+      }
+      flashIdx = 0;
+      flashFlipped = false;
+      renderFlash();
+    }
+
+    function flipCard() {
+      flashFlipped = !flashFlipped;
+      renderFlash();
+    }
+
+    function prevCard() {
+      if (!flashList.length) return;
+      flashIdx = (flashIdx - 1 + flashList.length) % flashList.length;
+      flashFlipped = false;
+      renderFlash();
+    }
+
+    function nextCard() {
+      if (!flashList.length) return;
+      flashIdx = (flashIdx + 1) % flashList.length;
+      flashFlipped = false;
+      renderFlash();
+    }
+
+    function toggleMasterCurrent() {
+      if (!flashList.length) return;
+      toggleMaster(flashList[flashIdx].id);
+    }
+
+    function renderFlash() {
+      if (!flashList.length) return;
+      const item = flashList[flashIdx];
+      const isDone = state.mastered.includes(item.id);
+      document.getElementById("flash-counter").textContent = `Thẻ ${flashIdx + 1} / ${flashList.length}`;
+      document.getElementById("flash-cat").textContent = `${item.stt} • ${item.category}`;
+      const card = document.getElementById("flashcard");
+      card.classList.toggle("flipped", flashFlipped);
+      const badge = document.getElementById("flash-side-badge");
+      badge.textContent = flashFlipped ? "ĐÁP ÁN CHUẨN" : "CÂU HỎI";
+      badge.className = `badge ${flashFlipped ? 'badge-green' : 'badge-amber'}`;
+      document.getElementById("flash-content").innerHTML = flashFlipped ? highlightKeywords(item.answer) : item.question;
+      const mBtn = document.getElementById("btn-flash-master");
+      mBtn.textContent = isDone ? "✔️ Đã thuộc (Bỏ đánh dấu)" : "✔️ Đánh dấu đã thuộc";
+      mBtn.style.background = isDone ? "#16a34a" : "var(--primary)";
+    }
+
+    /* Quiz Logic */
+    function startQuiz(onlyWrongMode) {
+      quizOnlyWrong = onlyWrongMode;
+      document.getElementById("quiz-all-btn").classList.toggle("active", !onlyWrongMode);
+      document.getElementById("quiz-wrong-btn").classList.toggle("active", onlyWrongMode);
+
+      let pool = QA_DATA.filter(x => currentCat === "ALL" || x.category === currentCat);
+      if (onlyWrongMode) {
+        pool = QA_DATA.filter(x => state.wrong.includes(x.id));
+      }
+      quizList = [...pool].sort(() => Math.random() - 0.5);
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = 0;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      document.getElementById("quiz-score").textContent = `Điểm: ${quizScore}/${quizAnswered}`;
+      const box = document.getElementById("quiz-box");
+
+      if (!quizList.length) {
+        box.innerHTML = `<div style="text-align:center;padding:24px 10px;">
+          <p style="font-weight:700;margin-bottom:8px;">${quizOnlyWrong ? '🎉 Bạn không còn câu làm sai nào!' : 'Chưa có câu hỏi trong mục này.'}</p>
+          <button class="btn-nav primary" onclick="startQuiz(false)">Làm toàn bộ câu hỏi</button>
+        </div>`;
+        return;
+      }
+
+      if (quizIdx >= quizList.length) {
+        box.innerHTML = `<div style="text-align:center;padding:20px 10px;">
+          <h3 style="margin-bottom:8px;">Hoàn thành lượt luyện tập!</h3>
+          <p style="font-size:1rem;margin-bottom:14px;">Bạn trả lời đúng <strong>${quizScore} / ${quizList.length}</strong> câu.</p>
+          <button class="btn-nav primary" onclick="startQuiz(quizOnlyWrong)">Làm lại lượt mới</button>
+        </div>`;
+        return;
+      }
+
+      const item = quizList[quizIdx];
+      let distractors = QA_DATA.filter(x => x.id !== item.id && x.category === item.category && x.answer !== item.answer);
+      if (distractors.length < 3) {
+        const extra = QA_DATA.filter(x => x.id !== item.id && x.answer !== item.answer);
+        distractors = [...distractors, ...extra];
+      }
+      distractors = distractors.sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [item, ...distractors].sort(() => Math.random() - 0.5);
+      const letters = ["A", "B", "C", "D"];
+
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="qa-tag">Câu ${quizIdx + 1}/${quizList.length} • ${item.stt}</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);">${item.category}</span>
+        </div>
+        <div class="qa-question">${item.question}</div>
+        <div class="quiz-opts">
+          ${options.map((opt, idx) => `
+            <button class="quiz-opt" data-id="${opt.id}" onclick="checkQuizAnswer(this, ${opt.id === item.id}, ${item.id})">
+              <strong>${letters[idx]}.</strong> ${opt.answer}
+            </button>
+          `).join("")}
+        </div>
+        <div class="quiz-feedback" id="quiz-fb"></div>
+        <div style="margin-top:14px;text-align:right;">
+          <button class="btn-nav primary hidden" id="btn-quiz-next" onclick="quizIdx++;renderQuiz()">Câu tiếp theo ➡️</button>
+        </div>
+      `;
+    }
+
+    function checkQuizAnswer(btn, isCorrect, qId) {
+      const opts = document.querySelectorAll(".quiz-opt");
+      opts.forEach(o => {
+        o.disabled = true;
+        if (Number(o.dataset.id) === qId) o.classList.add("correct");
+      });
+      quizAnswered++;
+      const fb = document.getElementById("quiz-fb");
+      fb.classList.add("show");
+
+      if (isCorrect) {
+        quizScore++;
+        fb.style.background = "var(--success-bg)";
+        fb.style.color = "var(--success)";
+        fb.innerHTML = "<strong>✅ Chính xác!</strong> Bạn đã chọn đúng nội dung đối ứng RBA.";
+        state.wrong = state.wrong.filter(id => id !== qId);
+      } else {
+        btn.classList.add("wrong");
+        fb.style.background = "var(--danger-bg)";
+        fb.style.color = "var(--danger)";
+        fb.innerHTML = "<strong>❌ Chưa chính xác.</strong> Hãy xem đáp án màu xanh phía trên (câu này đã được lưu vào mục Ôn câu sai).";
+        if (!state.wrong.includes(qId)) state.wrong.push(qId);
+      }
+      saveState();
+      document.getElementById("quiz-score").textContent = `Điểm: ${quizScore}/${quizAnswered}`;
+      document.getElementById("btn-quiz-next").classList.remove("hidden");
+    }
+
+    function toggleModal(open) {
+      document.getElementById("golden-modal").classList.toggle("open", open);
+    }
+
+    // Init
+    updateStats();
+    initCategories();
+    renderStudy();
+  </script>
+</body>
+</html>
